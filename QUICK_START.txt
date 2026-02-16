@@ -1,0 +1,83 @@
+"""
+Interactive Azure DevOps Agent CLI
+Run this to interact with your Azure DevOps instance via natural language queries.
+"""
+
+import os
+from azure_devops_agent import AzureDevOpsAgent, AzureDevOpsConfig
+from dotenv import load_dotenv
+
+
+def print_banner():
+    """Print welcome banner"""
+    print("=" * 60)
+    print("Azure DevOps Agent - Interactive Mode")
+    print("=" * 60)
+    print("Ask me anything about your Azure DevOps project!")
+    print("\nExample queries:")
+    print("  - Show me recent work items")
+    print("  - Get work item 1234")
+    print("  - List all repositories")
+    print("  - Show active pull requests")
+    print("  - Show me recent builds")
+    print("  - Search for 'authentication' in code")
+    print("\nType 'exit' or 'quit' to end the session.")
+    print("=" * 60)
+    print()
+
+
+def main():
+    # Load environment variables
+    load_dotenv()
+    
+    # Get configuration from environment variables
+    organization = os.getenv("AZURE_DEVOPS_ORG")
+    project = os.getenv("AZURE_DEVOPS_PROJECT")
+    pat_token = os.getenv("AZURE_DEVOPS_PAT")
+    
+    # If not in environment, prompt user
+    if not all([organization, project, pat_token]):
+        print("Configuration needed. Please provide your Azure DevOps details:")
+        organization = input("Organization name: ").strip()
+        project = input("Project name: ").strip()
+        pat_token = input("Personal Access Token (PAT): ").strip()
+    
+    # Create configuration
+    config = AzureDevOpsConfig(
+        organization=organization,
+        project=project,
+        personal_access_token=pat_token
+    )
+    
+    # Create agent
+    agent = AzureDevOpsAgent(config)
+    
+    # Print banner
+    print_banner()
+    
+    # Interactive loop
+    while True:
+        try:
+            user_input = input("\n🤖 You: ").strip()
+            
+            if not user_input:
+                continue
+            
+            if user_input.lower() in ['exit', 'quit', 'bye']:
+                print("\n👋 Goodbye!")
+                break
+            
+            # Process query
+            print("\n🔍 Agent: Processing your request...\n")
+            response = agent.query(user_input)
+            print(response)
+            
+        except KeyboardInterrupt:
+            print("\n\n👋 Goodbye!")
+            break
+        except Exception as e:
+            print(f"\n❌ Error: {str(e)}")
+
+
+if __name__ == "__main__":
+    main()

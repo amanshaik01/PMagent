@@ -1,0 +1,106 @@
+# Testing Azure DevOps Agent with Public Projects
+
+## Option 1: Microsoft's Public DevOps Projects
+
+Microsoft has several public Azure DevOps projects. However, most public projects have limited API access without authentication.
+
+### Best Option: Create Your Own Free Azure DevOps Account
+
+This is the best way to test because:
+- It's 100% free
+- Takes only 5 minutes
+- You get full access to all features
+- No credit card required
+
+Let's do this together!
+
+---
+
+## Step-by-Step: Create a Free Azure DevOps Account
+
+### Step 1: Sign Up for Azure DevOps (2 minutes)
+
+1. Go to: https://dev.azure.com
+2. Click **"Start free"**
+3. Sign in with:
+   - Your Microsoft account (Outlook, Hotmail, etc.)
+   - OR GitHub account
+   - OR create a new Microsoft account
+
+4. Follow the prompts to create your organization:
+   - **Organization name**: Choose something like "MyTestOrg" or use your name
+   - **Region**: Choose closest to you
+   - **Create a project**: Check this box
+
+5. Create your first project:
+   - **Project name**: "TestProject" or anything you like
+   - **Visibility**: Private (default)
+   - Click **"Create project"**
+
+**You're done!** You now have a free Azure DevOps account.
+
+---
+
+### Step 2: Add Some Sample Data (3 minutes)
+
+Let's add some work items so we have data to query:
+
+1. In your project, click **"Boards"** on the left sidebar
+2. Click **"Work items"**
+3. Click **"+ New Work Item"** → Select **"Task"**
+4. Fill in:
+   - **Title**: "Set up development environment"
+   - Click **"Save & Close"**
+
+5. Create a few more:
+   - "Write documentation"
+   - "Test the application"
+   - "Deploy to production"
+
+Now you have some data to query!
+
+---
+
+### Step 3: Create a Personal Access Token (2 minutes)
+
+1. Click your **profile picture** (top right)
+2. Click **"Personal access tokens"**
+3. Click **"+ New Token"**
+4. Fill in:
+   - **Name**: "DevOps Agent Test"
+   - **Organization**: Select your organization
+   - **Expiration**: 30 days (or custom)
+   - **Scopes**: Click "Show all scopes" and select:
+     - ✅ **Work Items** → Read
+     - ✅ **Code** → Read
+     - ✅ **Build** → Read
+
+5. Click **"Create"**
+6. **IMPORTANT**: Copy the token that appears (you won't see it again!)
+   - It looks like: `abcdef1234567890...`
+   - Save it in a text file temporarily
+
+---
+
+### Step 4: Get Your Credentials
+
+You need three pieces of information:
+
+1. **Organization**: Look at your URL: `https://dev.azure.com/YOUR-ORG/`
+2. **Project**: Your project name (e.g., "TestProject")
+3. **PAT Token**: The token you just copied
+
+Write these down:
+```
+Organization: ___________________
+Project: ___________________
+PAT Token: ___________________
+```
+
+---
+
+## Now Let's Test the Agent!
+
+### Quick Test (Without Files)
+
+Let me create a simple test script that you can run right now to verify everything works:
